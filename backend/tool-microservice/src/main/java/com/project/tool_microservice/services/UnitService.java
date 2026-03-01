@@ -54,13 +54,11 @@ public class UnitService {
             throw new Exception("La unidad no puede ser nulo");
         }
         else if (checkStates(unit)) {
+            /*
             if (isAnAddingState(unit.getState())) {
                 toolService.addStock(unit.getToolId(), 1);
             }
-
-
-
-
+            */
             return unitRepository.save(unit);
         }
         throw new Exception("La unidad no tiene datos permitidos (OBSERVAR ESTADO)");
@@ -97,6 +95,10 @@ public class UnitService {
             e.printStackTrace();
             throw e;
         }
+    }
+
+    public UnitEntity saveNormalQuantity(long toolId, int quantity) throws Exception{
+        return saveQuantity(toolId, quantity, "disponible");
     }
 
     public boolean deleteUnit(long id) throws Exception{
@@ -178,5 +180,9 @@ public class UnitService {
             e.printStackTrace();
             throw new Exception("Error al conseguir unidad de la herramienta");
         }
+    }
+
+    public void deleteAll() {
+        unitRepository.deleteAll();
     }
 }

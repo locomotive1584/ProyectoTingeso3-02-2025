@@ -12,4 +12,8 @@ export const setRepositionCost = (id, cost) => {
     return httpBill.put(`/bills/RC/${id}/${cost}`);
 }
 
-export default { setDailyCost, setDailyFine, setRepositionCost }
+export const deleteAll = () => {
+    return httpBill.delete('/bills/del/all');
+}
+
+export default { setDailyCost, setDailyFine, setRepositionCost, deleteAll }

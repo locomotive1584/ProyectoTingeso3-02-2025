@@ -56,4 +56,8 @@ export const remove = id => {
     return httpKardex.delete(`/kardex/${id}`);
 }
 
-export default { getAll, get, getByToolId, getByDate, getByDatesBetween, getByDatesBefore, getByDatesAfter, getByToolIdAndDate, getByToolIdAndDatesBetween, getByToolIdAndDatesBefore, getByToolIdAndDatesAfter, create, update, remove }
+export const deleteAll = () => {
+    return httpKardex.delete('/kardex/del/all');
+}
+
+export default { getAll, get, getByToolId, getByDate, getByDatesBetween, getByDatesBefore, getByDatesAfter, getByToolIdAndDate, getByToolIdAndDatesBetween, getByToolIdAndDatesBefore, getByToolIdAndDatesAfter, create, update, remove, deleteAll }

@@ -37,4 +37,8 @@ export const getAfterDate = date => {
     return httpLoan.get('/loans/After/${date}');
 }
 
-export default {getAll, create, get, getByClientId, getByUnitId, getByToolId, getByDateBetween, getBeforeDate, getAfterDate}
+export const deleteAll = () => {
+    return httpLoan.delete('/loans/del/all');
+}
+
+export default {getAll, create, get, getByClientId, getByUnitId, getByToolId, getByDateBetween, getBeforeDate, getAfterDate, deleteAll}

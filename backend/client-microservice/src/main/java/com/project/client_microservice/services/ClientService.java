@@ -141,4 +141,8 @@ public class ClientService {
             throw new Exception("Error al revisar si el cliente es activo");
         }
     }
+
+    public void deleteAll() {
+        clientRepository.deleteAll();
+    }
 }

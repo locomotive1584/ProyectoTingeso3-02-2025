@@ -52,4 +52,8 @@ public class MovementService {
     public void deleteMovement(MovementEntity movement) {
         movementRepository.delete(movement);
     }
+
+    public void deleteAll() {
+        movementRepository.deleteAll();
+    }
 }

@@ -17,4 +17,9 @@ export const getCost = id => {
     return httpDevolution.get('/devolutions/cost/${id}');
 }
 
-export default {getAll, create, get, getCost}
+export const deleteAll = () => {
+    return httpDevolution.delete('/devolutions/del/all');
+}
+
+
+export default {getAll, create, get, getCost, deleteAll}

@@ -62,4 +62,8 @@ public class DevolutionService {
 
         return daysOfLoan * tool.getDailyCost();
     }
+
+    public void deleteAll(){
+        devolutionRepository.deleteAll();
+    }
 }

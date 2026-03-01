@@ -52,6 +52,8 @@ export const AddEditTool = () => {
             dailyFine: parseInt(dailyFine)
         };
 
+        console.log("1. Tool a enviar:", JSON.stringify(tool, null, 2));
+
         if (!name || !category || stock < 0 || repositionCost < 0 || dailyCost < 0 || dailyFine < 0) {
             console.log("ERROR: Datos inválidos o faltantes");
             return;
@@ -79,6 +81,9 @@ export const AddEditTool = () => {
                     console.log("No se pudo registrar la nueva herramienta", error);
                 });
         }
+
+        console.log("2. Tool a enviar:", JSON.stringify(tool, null, 2));
+        
     };
 
     return (

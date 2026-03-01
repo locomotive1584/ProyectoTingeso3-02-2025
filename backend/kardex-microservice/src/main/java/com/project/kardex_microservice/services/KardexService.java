@@ -68,4 +68,8 @@ public class KardexService {
     public void deleteKardex(long id) {
         kardexRepository.findById(id);
     }
+
+    public void deleteAll() {
+        kardexRepository.deleteAll();
+    }
 }

@@ -20,4 +20,8 @@ export const remove = id => {
     return httpClient.delete(`/clients/${id}`);
 }
 
-export default {getAll, create, get, update, remove}
+export const deleteAll = () => {
+    return httpClient.delete('/clients/del/all');
+}
+
+export default {getAll, create, get, update, remove, deleteAll}

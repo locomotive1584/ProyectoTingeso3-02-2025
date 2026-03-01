@@ -6,6 +6,7 @@ import com.project.loan_microservice.repositories.LoanRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
+import com.project.loan_microservice.models.Tool;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -15,6 +16,7 @@ public class LoanService {
     @Autowired
     LoanRepository loanRepository;
 
+    @Autowired
     RestTemplate restTemplate;
 
     String toolUrl = "http://TOOL-MS/tools";
@@ -63,12 +65,18 @@ public class LoanService {
             throw new Exception("Stock no disponible");
         }
 
-        LoanEntity savedLoan = loanRepository.save(loan);
-
         unit.setState("prestada");
 
-        restTemplate.put(unitUrl + "/" + loan.getToolId(), savedLoan);
+        restTemplate.put(unitUrl + "/", unit);
+
+        LoanEntity savedLoan = loanRepository.save(loan);
+
+        restTemplate.put(toolUrl + "/" + loan.getToolId() + "/minusOneStock", Tool.class);
 
         return savedLoan;
+    }
+
+    public void deleteAll(){
+        loanRepository.deleteAll();
     }
 }

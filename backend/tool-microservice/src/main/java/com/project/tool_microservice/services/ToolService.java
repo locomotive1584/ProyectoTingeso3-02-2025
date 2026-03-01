@@ -35,6 +35,7 @@ public class ToolService {
             throw new Exception("Herramienta es nula");
         }
         else if (checkBasicData(tool)) {
+            tool.setStock(tool.getStock());
             return toolRepository.save(tool);
         }
         throw new Exception("Herramienta tiene datos basicos nulos");
@@ -87,5 +88,25 @@ public class ToolService {
             e.printStackTrace();
             return false;
         }
+    }
+
+    public ToolEntity updateToolStock(long id, int stock) throws Exception {
+        ToolEntity tool = toolRepository.findById(id);
+        tool.setStock(stock);
+        return updateTool(tool);
+    }
+
+    public ToolEntity minusOneStock(long id) throws Exception {
+        ToolEntity tool = toolRepository.findById(id);
+        return updateToolStock(id, tool.getStock() - 1);
+    }
+
+    public ToolEntity plusOneStock(long id) throws Exception {
+        ToolEntity tool = toolRepository.findById(id);
+        return updateToolStock(id, tool.getStock() + 1);
+    }
+
+    public void deleteAll() {
+        toolRepository.deleteAll();
     }
 }

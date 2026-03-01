@@ -40,4 +40,8 @@ export const remove = id => {
     return httpMovement.delete('/movements/${id}');
 }
 
-export default { getAll, get, getByClientId, getByDate, getByDatesBetween, getByDatesBefore, getByDatesAfter, getByUnitId, create, remove }
+export const deleteAll = () => {
+    return httpMovement.delete('/movements/del/all');
+}
+
+export default { getAll, get, getByClientId, getByDate, getByDatesBetween, getByDatesBefore, getByDatesAfter, getByUnitId, create, remove, deleteAll }

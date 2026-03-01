@@ -21,4 +21,8 @@ export const remove = id => {
     return httpTool.delete(`/tools/${id}`);
 }
 
-export default {getAll, create, get, update, remove}
+export const deleteAll = () => {
+    return httpTool.delete('/tools/del/all');
+}
+
+export default {getAll, create, get, update, remove, deleteAll}

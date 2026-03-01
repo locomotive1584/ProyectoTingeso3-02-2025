@@ -21,7 +21,7 @@ import { TopToolsReport } from './components/TopToolsReport';
 import { UnitList } from './components/UnitList';
 import { AddEditUnit } from './components/AddEditUnit';
 import { CreateMultipleUnits } from './components/CreateMultipleUnits';
-
+import DeleteAllData from './components/DeleteAllData';
 
 function App() {
 
@@ -32,6 +32,7 @@ function App() {
         <Routes>
           <Route path="*" element={<DefaultPage/>}/>
           <Route path="/client/edit/:id" element={<AddEditClient/>}/>
+          <Route path="/admin/delete-all" element={<DeleteAllData/>}/>
           <Route path="/client/add" element={<AddEditClient/>}/>
           <Route path="client/list" element={<ClientList/>}/>
           <Route path="/tool/list" element={<ToolList />} />
