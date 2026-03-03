@@ -68,7 +68,7 @@ public class UnitService {
         try {
             boolean isAAllowedStates = state.equals("disponible") || state.equals("prestada")
                     || state.equals("en reparacion") || state.equals("dada de baja");
-            if (toolService.getToolById(toolId) != null && isAAllowedStates){
+            if (toolService.getToolById(toolId) != null && isAAllowedStates && quantity != 0){
 
                 for (int i = 0; i < quantity-1; i++) {
                     UnitEntity unit = new UnitEntity();
@@ -87,8 +87,9 @@ public class UnitService {
             }
             else if (toolService.getToolById(toolId) == null) {
                 throw new Exception("Herramienta no puede ser nulo");
-            }
-            else {
+            } else if (quantity == 0) {
+                throw new Exception("La cantidad es 0");
+            } else {
                 throw new Exception("Estado invalido");
             }
         } catch (Exception e) {

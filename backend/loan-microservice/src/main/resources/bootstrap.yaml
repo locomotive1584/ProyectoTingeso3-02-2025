@@ -8,3 +8,18 @@ spring:
       retry:
         initial-interval: 2000
         max-attempts: 10
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:8180/realms/tingeso-realm
+
+logging:
+  level:
+    org:
+      springframework:
+        web: DEBUG
+        security: DEBUG
+    com:
+      project:
+        loan_microservice: DEBUG

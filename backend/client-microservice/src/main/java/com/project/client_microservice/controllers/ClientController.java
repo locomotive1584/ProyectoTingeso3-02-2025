@@ -74,4 +74,17 @@ public class ClientController {
         clientService.deleteAll();
         return ResponseEntity.noContent().build();
     }
+
+    @PreAuthorize("hasAnyRole('USER','ADMIN')")
+    @PostMapping("/changeActiveState/{id}/{active}")
+    public ResponseEntity<ClientEntity> changeActiveState(@PathVariable("id") long id, @PathVariable("active") boolean active) throws Exception {
+        clientService.changeActiveState(id, active);
+        return ResponseEntity.noContent().build();
+    }
+
+    @PreAuthorize("hasAnyRole('USER','ADMIN')")
+    @GetMapping("/isActiveQuery/{id}")
+    public ResponseEntity<Boolean> isActiveQuery(@PathVariable("id") long id) throws Exception {
+        return ResponseEntity.ok(clientService.isActiveQuery(id));
+    }
 }

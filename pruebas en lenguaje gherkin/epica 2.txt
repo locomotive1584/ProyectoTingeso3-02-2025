@@ -1,0 +1,65 @@
+Feature: Prestamos y Devoluciones
+
+
+    Test 1
+    Scenario: Registrar un préstamo con cliente y herramienta válidos
+        Given existe un cliente activo con RUT "12.345.678-9" sin préstamos vencidos ni multas
+        And existe una herramienta "Martillo" con stock disponible = 3
+        When el empleado inicia un nuevo préstamo
+        And selecciona al cliente por RUT "12.345.678-9"
+        And selecciona la herramienta "Martillo"
+        And ingresa fecha de devolución pactada igual a "2026-03-10"
+        And confirma el préstamo
+        Then el sistema muestra el mensaje "Préstamo registrado exitosamente"
+        And el stock de "Martillo" se reduce a 2
+        And se genera un movimiento en el kardex de tipo "Préstamo"
+
+    Test 2
+    Scenario: Bloquear préstamo a cliente con atrasos no regularizados
+        Given existe un cliente con RUT "98.765.432-1" en estado "Restringido" por tener un préstamo vencido
+        And existe una herramienta "Taladro" disponible
+        When el empleado intenta registrar un préstamo para ese cliente
+        Then el sistema muestra el mensaje "El cliente no puede realizar préstamos. Tiene atrasos pendientes."
+        And no se registra el préstamo
+
+    Test3
+    Scenario: Bloquear préstamo cuando la herramienta no está disponible
+        Given un cliente activo sin problemas
+        And una herramienta "Sierra" con estado "Prestada" y stock = 0
+        When el empleado intenta prestar esa herramienta
+        Then el sistema muestra el mensaje "Herramienta no disponible"
+
+    Test4
+    Scenario: Devolución antes de la fecha pactada
+        Given existe un préstamo activo de la herramienta "Llave inglesa" con fecha pactada "2026-03-15"
+        And la herramienta se devuelve en buen estado
+        When el empleado registra la devolución con fecha actual "2026-03-14"
+        Then el sistema calcula multa = 0
+        And actualiza el estado de la herramienta a "Disponible"
+        And incrementa el stock en 1
+        And genera movimiento de kardex tipo "Devolución"
+
+    Test5
+    Scenario: Devolución después de la fecha pactada con multa
+        Given existe un préstamo activo de la herramienta "Martillo" con fecha pactada "2026-03-01"
+        And la tarifa diaria de multa es $1000
+        And la herramienta se devuelve en buen estado el "2026-03-05"
+        When el empleado registra la devolución
+        Then el sistema calcula 4 días de atraso
+        And la multa generada es $4000
+        And se registra la multa como pendiente para el cliente
+
+    Test6
+    Scenario: Devolución de herramienta con daños leves
+        Given un préstamo activo de la herramienta "Taladro"
+        When el empleado registra la devolución e indica que la herramienta presenta daños leves
+        Then el sistema cambia el estado de la herramienta a "En reparación"
+        And no se incrementa el stock disponible
+        And se genera movimiento de kardex tipo "Reparación"
+
+    Test7
+    Scenario: Límite de préstamos simultáneos
+        Given un cliente activo con 5 préstamos activos actualmente
+        When el empleado intenta registrar un nuevo préstamo para ese cliente
+        Then el sistema muestra el mensaje "El cliente ha alcanzado el límite máximo de 5 préstamos"
+        And no se crea el préstamo

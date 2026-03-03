@@ -22,45 +22,77 @@ import { UnitList } from './components/UnitList';
 import { AddEditUnit } from './components/AddEditUnit';
 import { CreateMultipleUnits } from './components/CreateMultipleUnits';
 import DeleteAllData from './components/DeleteAllData';
+import { useKeycloak } from "@react-keycloak/web";
+import { ReactKeycloakProvider } from '@react-keycloak/web';
+import keycloak from './services/keycloak';
 
 function App() {
+
+  const { keycloak, initialized } = useKeycloak();
+
+  if (!initialized) return <div>Cargando...</div>;
+
+  const isLoggedIn = keycloak.authenticated;
+  const roles = keycloak.tokenParsed?.realm_access?.roles || [];
+
+  const PrivateRoute = ({ element, rolesAllowed }) => {
+    if (!isLoggedIn) {
+      keycloak.login();
+      return null;
+    }
+    if (rolesAllowed && !rolesAllowed.some(r => roles.includes(r))) {
+      return <h2>No tienes permiso para ver esta página</h2>;
+    }
+    return element;
+  };
+
+  if (!isLoggedIn) { 
+    keycloak.login(); 
+    return null; 
+  }  
+
 
   return (
     <Router>
       <div className='container'>
         <TopBar/>
         <Routes>
-          <Route path="*" element={<DefaultPage/>}/>
-          <Route path="/client/edit/:id" element={<AddEditClient/>}/>
-          <Route path="/admin/delete-all" element={<DeleteAllData/>}/>
-          <Route path="/client/add" element={<AddEditClient/>}/>
-          <Route path="client/list" element={<ClientList/>}/>
-          <Route path="/tool/list" element={<ToolList />} />
-          <Route path="/tool/add" element={<AddEditTool />} />
-          <Route path="/tool/edit/:id" element={<AddEditTool />} />
-          <Route path="/loan/list" element={<LoanList />} />
-          <Route path="/loan/add" element={<AddEditLoan />} />
-          <Route path="/loan/edit/:id" element={<AddEditLoan />} />
-          <Route path="/devolution/list" element={<DevolutionList />} />
-          <Route path="/devolution/add" element={<AddDevolution />} />
-          <Route path="/loan/list" element={<LoanList />} />
-          <Route path="/loan/add" element={<AddEditLoan />} />
-          <Route path="/loan/edit/:id" element={<AddEditLoan />} />
-          <Route path="/devolution/list" element={<DevolutionList />} />
-          <Route path="/devolution/add" element={<AddDevolution />} />
-          <Route path="/bills/manage" element={<BillManagement />} />
-          <Route path="/kardex/list" element={<KardexList />} />
-          <Route path="/kardex/add" element={<AddEditKardex />} />
-          <Route path="/kardex/edit/:id" element={<AddEditKardex />} />
-          <Route path="/movements/list" element={<MovementList />} />
-          <Route path="/movements/add" element={<AddMovement />} />
-          <Route path="/reports/active-loans" element={<ActiveLoansReport />} />
-          <Route path="/reports/delayed-clients" element={<DelayedClientsReport />} />
-          <Route path="/reports/top-tools" element={<TopToolsReport />} />
-          <Route path="/unit/list" element={<UnitList />} />
-          <Route path="/unit/add" element={<AddEditUnit />} />
-          <Route path="/unit/edit/:id" element={<AddEditUnit />} />
-          <Route path="/unit/create-multiple" element={<CreateMultipleUnits />} />
+          <Route 
+            path="*"
+            element={<PrivateRoute element={<DefaultPage/>} rolesAllowed={["USER","ADMIN"]} />}
+            />
+
+          <Route 
+            path="/client/edit/:id" element={<PrivateRoute element={<AddEditClient/>} rolesAllowed={["USER","ADMIN"]} />}/>
+          <Route path="/admin/delete-all" element={<PrivateRoute element={<DeleteAllData/>} rolesAllowed={["ADMIN"]} />}/>
+          <Route path="/client/add" element={<PrivateRoute element={<AddEditClient/>} rolesAllowed={["USER","ADMIN"]} />}/>
+          <Route path="client/list" element={<PrivateRoute element={<ClientList/>} rolesAllowed={["USER","ADMIN"]} />}/>
+          <Route path="/tool/list" element={<PrivateRoute element={<ToolList />} rolesAllowed={["USER","ADMIN"]} />}/>
+          <Route path="/tool/add" element={<PrivateRoute element={<AddEditTool />} rolesAllowed={["USER","ADMIN"]} />}/>
+          <Route path="/tool/edit/:id" element={<PrivateRoute element={<AddEditTool />} rolesAllowed={["USER","ADMIN"]} />}/>
+          <Route path="/loan/list" element={<PrivateRoute element={<LoanList />} rolesAllowed={["USER","ADMIN"]} />}/>
+          <Route path="/loan/add" element={<PrivateRoute element={<AddEditLoan />} rolesAllowed={["USER","ADMIN"]} />}/>
+          <Route path="/loan/edit/:id" element={<PrivateRoute element={<AddEditLoan />} rolesAllowed={["USER","ADMIN"]} />}/>
+          <Route path="/devolution/list" element={<PrivateRoute element={<DevolutionList />} rolesAllowed={["USER","ADMIN"]} />}/>
+          <Route path="/devolution/add" element={<PrivateRoute element={<AddDevolution />} rolesAllowed={["USER","ADMIN"]} />}/>
+          <Route path="/loan/list" element={<PrivateRoute element={<LoanList />} rolesAllowed={["USER","ADMIN"]} />}/>
+          <Route path="/loan/add" element={<PrivateRoute element={<AddEditLoan />} rolesAllowed={["USER","ADMIN"]} />}/>
+          <Route path="/loan/edit/:id" element={<PrivateRoute element={<AddEditLoan />} rolesAllowed={["USER","ADMIN"]} />}/>
+          <Route path="/devolution/list" element={<PrivateRoute element={<DevolutionList />} rolesAllowed={["USER","ADMIN"]} />}/>
+          <Route path="/devolution/add" element={<PrivateRoute element={<AddDevolution />} rolesAllowed={["USER","ADMIN"]} />}/>
+          <Route path="/bills/manage" element={<PrivateRoute element={<BillManagement />} rolesAllowed={["USER","ADMIN"]} />}/>
+          <Route path="/kardex/list" element={<PrivateRoute element={<KardexList />} rolesAllowed={["USER","ADMIN"]} />}/>
+          <Route path="/kardex/add" element={<PrivateRoute element={<AddEditKardex />} rolesAllowed={["USER","ADMIN"]} />}/>
+          <Route path="/kardex/edit/:id" element={<PrivateRoute element={<AddEditKardex />} rolesAllowed={["USER","ADMIN"]} />}/>
+          <Route path="/movements/list" element={<PrivateRoute element={<MovementList />} rolesAllowed={["USER","ADMIN"]} />}/>
+          <Route path="/movements/add" element={<PrivateRoute element={<AddMovement />} rolesAllowed={["USER","ADMIN"]} />}/>
+          <Route path="/reports/active-loans" element={<PrivateRoute element={<ActiveLoansReport />} rolesAllowed={["USER","ADMIN"]} />}/>
+          <Route path="/reports/delayed-clients" element={<PrivateRoute element={<DelayedClientsReport />} rolesAllowed={["USER","ADMIN"]} />}/>
+          <Route path="/reports/top-tools" element={<PrivateRoute element={<TopToolsReport />} rolesAllowed={["USER","ADMIN"]} />}/>
+          <Route path="/unit/list" element={<PrivateRoute element={<UnitList />} rolesAllowed={["USER","ADMIN"]} />}/>
+          <Route path="/unit/add" element={<PrivateRoute element={<AddEditUnit />} rolesAllowed={["USER","ADMIN"]} />}/>
+          <Route path="/unit/edit/:id" element={<PrivateRoute element={<AddEditUnit />} rolesAllowed={["USER","ADMIN"]} />}/>
+          <Route path="/unit/create-multiple" element={<PrivateRoute element={<CreateMultipleUnits />} rolesAllowed={["USER","ADMIN"]} />}/>
         </Routes>
       </div>
     </Router>

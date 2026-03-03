@@ -67,9 +67,13 @@ public class LoanController {
 
     @PreAuthorize("hasAnyRole('USER','ADMIN')")
     @PostMapping("/")
-    public ResponseEntity<LoanEntity> createLoan(@RequestBody LoanEntity loan) throws Exception {
-        LoanEntity loanSaved = loanService.addLoan(loan);
-        return ResponseEntity.ok(loanSaved);
+    public ResponseEntity<?> createLoan(@RequestBody LoanEntity loan) throws Exception {
+        try {
+            LoanEntity loanSaved = loanService.addLoan(loan);
+            return ResponseEntity.ok(loanSaved);
+        } catch (Exception e) {
+            return ResponseEntity.badRequest().body(e.getMessage());
+        }
     }
 
     @PreAuthorize("hasAnyRole('USER','ADMIN')")
@@ -77,5 +81,11 @@ public class LoanController {
     public ResponseEntity<LoanEntity> deleteAllLoans() {
         loanService.deleteAll();
         return ResponseEntity.ok(new LoanEntity());
+    }
+
+    @PreAuthorize("hasAnyRole('USER','ADMIN')")
+    @GetMapping("/active")
+    public ResponseEntity<List<LoanEntity>> getActiveLoans() {
+        return ResponseEntity.ok(loanService.getActiveLoans());
     }
 }

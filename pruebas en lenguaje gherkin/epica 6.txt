@@ -1,0 +1,47 @@
+Feature: Reportes
+
+    Test1
+    Scenario: Visualizar lista de préstamos activos
+        Given existen 3 préstamos vigentes y 2 atrasados en el sistema
+        When el empleado accede al reporte "Préstamos Activos"
+        Then la tabla muestra los 5 préstamos
+        And cada préstamo atrasado tiene una marca o color distintivo
+        And se muestra la fecha pactada y los días de atraso
+
+    Test2
+    Scenario: Filtrar préstamos activos por fecha de inicio
+        Given existen préstamos con fechas de entrega entre "2026-02-01" y "2026-02-28"
+        When el empleado filtra por rango "2026-02-01" a "2026-02-15"
+        Then la lista muestra solo los préstamos iniciados en ese período
+
+    Test3
+    Scenario: Reporte de clientes con préstamos vencidos
+        Given existen 3 clientes con al menos un préstamo atrasado
+        And un cliente sin atrasos
+        When el empleado consulta "Clientes con atrasos"
+        Then la lista contiene solo los 3 clientes con atrasos
+        And se muestra la cantidad de préstamos vencidos y el monto total de multas
+
+    Test4
+    Scenario: Ver ranking de herramientas más solicitadas
+        Given en el último mes, la herramienta "Martillo" se prestó 10 veces, "Taladro" 7 veces y "Sierra" 3 veces
+        When el empleado genera el reporte "Herramientas más prestadas"
+        Then el ranking ordena descendentemente: 1° Martillo (10), 2° Taladro (7), 3° Sierra (3)
+
+    Test5
+    Scenario: Ranking de herramientas en un período específico
+        Given en marzo, "Martillo" se prestó 5 veces y en abril 8 veces
+        When el empleado filtra el ranking para el mes de marzo
+        Then "Martillo" aparece con 5 préstamos
+
+    Test6
+    Scenario: Ver detalles de un cliente con atrasos
+        Given en la lista de clientes con atrasos se encuentra el cliente "Juan Pérez"
+        When el empleado hace clic en el nombre del cliente
+        Then se muestran los datos del cliente y la lista de sus préstamos vencidos
+
+    Test7
+    Scenario: Consultar préstamos activos sin registros
+        Given no existen préstamos activos en el sistema
+        When el empleado accede al reporte "Préstamos Activos"
+        Then la tabla muestra el mensaje "No hay préstamos activos"

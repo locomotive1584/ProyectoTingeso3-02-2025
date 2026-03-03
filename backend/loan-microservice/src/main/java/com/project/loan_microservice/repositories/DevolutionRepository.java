@@ -13,5 +13,5 @@ public interface DevolutionRepository extends JpaRepository<DevolutionEntity, Lo
 
     public List<DevolutionEntity> findAll();
 
-    public DevolutionEntity findByLoanId(long loanId);
+    public boolean existsByLoanId(long loanId);
 }

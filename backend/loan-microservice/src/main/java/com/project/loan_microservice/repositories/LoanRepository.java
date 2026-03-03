@@ -26,4 +26,8 @@ public interface LoanRepository extends JpaRepository<LoanEntity, Long> {
     public List<LoanEntity> findByInitialDateBefore(LocalDate date);
 
     public List<LoanEntity> findByInitialDateAfter(LocalDate date);
+
+    public LoanEntity findByClientIdOrderByAgreedDateAsc(long id);
+
+    public List<LoanEntity> findByClientIdAndAgreedDateBefore(long id, LocalDate date);
 }

@@ -142,6 +142,33 @@ public class ClientService {
         }
     }
 
+    public void changeActiveState(long id, boolean active) throws Exception{
+        try {
+            ClientEntity client = clientRepository.findById(id);
+            if (active) {
+                client.setState("activo");
+            }
+            else {
+                client.setState("restringido");
+            }
+        }
+        catch (Exception e) {
+            throw new Exception("Error al actualizar el estado del cliente");
+        }
+    }
+
+    public boolean isActiveQuery(long id) throws Exception{
+        try {
+            ClientEntity client = clientRepository.findById(id);
+            if (client.getState().equals("activo")) {
+                return true;
+            }
+            return false;
+        } catch (Exception e) {
+            throw new Exception("No existe el cliente");
+        }
+    }
+
     public void deleteAll() {
         clientRepository.deleteAll();
     }

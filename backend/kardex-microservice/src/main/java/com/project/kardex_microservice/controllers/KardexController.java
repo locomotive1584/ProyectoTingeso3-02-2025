@@ -107,4 +107,19 @@ public class KardexController {
         kardexService.deleteAll();
         return ResponseEntity.noContent().build();
     }
+
+    @PreAuthorize("hasAnyRole('USER','ADMIN')")
+    @PostMapping("/newKardex/{toolId}/{stock}")
+    public ResponseEntity<KardexEntity> newKardex(@PathVariable("toolId") long toolId, @PathVariable("stock") int stock) {
+        kardexService.createNewKardex(toolId, stock);
+        return ResponseEntity.noContent().build();
+    }
+
+
+    @PreAuthorize("hasAnyRole('USER','ADMIN')")
+    @PostMapping("/oneLoan/{toolId}/{date}")
+    public ResponseEntity<KardexEntity> oneLoan(@PathVariable("toolId") long toolId, @PathVariable("date") LocalDate date) {
+        KardexEntity kardex = kardexService.oneLoan(toolId, date);
+        return ResponseEntity.ok(kardex);
+    }
 }

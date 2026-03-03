@@ -41,4 +41,8 @@ export const deleteAll = () => {
     return httpLoan.delete('/loans/del/all');
 }
 
+export const getActive = () => {
+    return httpLoan.get('/loans/active');
+}
+
 export default {getAll, create, get, getByClientId, getByUnitId, getByToolId, getByDateBetween, getBeforeDate, getAfterDate, deleteAll}

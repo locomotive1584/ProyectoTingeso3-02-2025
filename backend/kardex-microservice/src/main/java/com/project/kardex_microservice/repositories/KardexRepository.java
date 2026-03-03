@@ -31,4 +31,6 @@ public interface KardexRepository extends JpaRepository<KardexEntity, Long> {
     public List<KardexEntity> findByToolIdAndDateBefore(long id, LocalDate localDate);
 
     public List<KardexEntity> findByToolIdAndDateAfter(long id, LocalDate localDate);
+
+    public KardexEntity findTopByToolIdOrderByDateDesc(long id);
 }

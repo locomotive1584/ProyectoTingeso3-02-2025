@@ -78,8 +78,27 @@ export const AddEditLoan = () => {
                     setUnitId(loan.unitId);
                 })
                 .catch((error) => {
-                    console.log("No se pudo cargar el préstamo", error);
-                });
+                console.log("No se pudo crear el préstamo", error);
+                if (error.response) {
+                    console.log("Respuesta del servidor:", error.response.data);
+                    console.log("Código de estado:", error.response.status);
+                    
+                    let mensajeError;
+                    if (typeof error.response.data === 'string') {
+                        mensajeError = error.response.data;  // Texto plano
+                    } else if (error.response.data && error.response.data.message) {
+                        mensajeError = error.response.data.message;  // Objeto con campo 'message'
+                    } else {
+                        mensajeError = JSON.stringify(error.response.data);  // Otro objeto
+                    }
+                    alert("Error: " + mensajeError);
+                } else if (error.request) {
+                    alert("No se pudo conectar con el servidor");
+                } else {
+                    alert("Error: " + error.message);
+                }
+            })
+.finally(() => setSaving(false));
         }
     }, [isEditMode, id, clients, tools]);
 
@@ -146,9 +165,7 @@ export const AddEditLoan = () => {
                         console.log("Respuesta del servidor:", error.response.data);
                         console.log("Código de estado:", error.response.status);
                         console.log("Headers:", error.response.headers);
-                        // Mostrar el mensaje de error específico del backend si existe
-                        const mensaje = error.response.data?.message || JSON.stringify(error.response.data);
-                        alert("Error del servidor: " + mensaje);
+                        alert("Error: " + error.response.data);
                     } else if (error.request) {
                         // La petición fue hecha pero no se recibió respuesta
                         console.log("No se recibió respuesta del servidor:", error.request);
