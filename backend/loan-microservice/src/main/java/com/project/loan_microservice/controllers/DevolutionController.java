@@ -8,6 +8,7 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/devolutions")
@@ -35,9 +36,13 @@ public class DevolutionController {
 
     @PreAuthorize("hasAnyRole('USER','ADMIN')")
     @PostMapping("/")
-    public ResponseEntity<DevolutionEntity> createDevolution(@RequestBody long loanId) {
-        DevolutionEntity devolutionSaved = devolutionService.createDevolution(loanId);
-        return ResponseEntity.ok(devolutionSaved);
+    public ResponseEntity<DevolutionEntity> createDevolution(@RequestBody Map<String, Long> payload) {
+        Long loanId = payload.get("loanId");
+        if (loanId == null) {
+            return ResponseEntity.badRequest().build();
+        }
+        DevolutionEntity devolution = devolutionService.createDevolution(loanId);
+        return ResponseEntity.ok(devolution);
     }
 
     @PreAuthorize("hasAnyRole('USER','ADMIN')")

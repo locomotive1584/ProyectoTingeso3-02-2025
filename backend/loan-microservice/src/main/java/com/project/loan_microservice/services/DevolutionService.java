@@ -63,10 +63,6 @@ public class DevolutionService {
         return daysOfLoan * tool.getDailyCost();
     }
 
-    public boolean existsByLoanId(long loanId) {
-        return devolutionRepository.findByLoanId(loanId);
-    }
-
     public void deleteAll(){
         devolutionRepository.deleteAll();
     }

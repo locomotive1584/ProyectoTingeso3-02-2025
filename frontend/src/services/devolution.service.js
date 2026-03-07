@@ -5,8 +5,8 @@ export const getAll = () => {
     return httpDevolution.get('/devolutions/');
 }
 
-export const create = loanId => {
-    return httpDevolution.post('/devolutions/', loanId);
+export const create = (data) => {
+    return httpDevolution.post('/devolutions/', data);
 }
 
 export const get = id => {
@@ -20,6 +20,7 @@ export const getCost = id => {
 export const deleteAll = () => {
     return httpDevolution.delete('/devolutions/del/all');
 }
+
 
 
 export default {getAll, create, get, getCost, deleteAll}

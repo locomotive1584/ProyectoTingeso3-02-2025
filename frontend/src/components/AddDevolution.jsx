@@ -63,34 +63,33 @@ export const AddDevolution = () => {
     }, []);
 
     const saveDevolution = (e) => {
-        e.preventDefault();
+    e.preventDefault();
 
-        if (!selectedLoan) {
-            alert("Por favor seleccione un préstamo");
-            return;
-        }
+    // Validar que se haya ingresado un ID
+    if (!loanId) {
+        alert("Por favor ingrese el ID del préstamo");
+        return;
+    }
 
-        setLoading(true);
-        const loanId = selectedLoan.id;
+    // Convertir a número y validar
+    const loanIdNum = parseInt(loanId, 10);
+    if (isNaN(loanIdNum)) {
+        alert("ID de préstamo inválido");
+        return;
+    }
 
-        // Enviar solo el ID del préstamo (como número)
-        devolutionService.create(loanId)
-            .then((response) => {
-                alert("Devolución registrada exitosamente");
-                navigate("/devolution/list");
-            })
-            .catch((error) => {
-                console.error("Error al crear devolución", error);
-                let mensaje = "Error al crear la devolución";
-                if (error.response) {
-                    mensaje = typeof error.response.data === 'string' 
-                        ? error.response.data 
-                        : error.response.data?.message || JSON.stringify(error.response.data);
-                }
-                alert(mensaje);
-            })
-            .finally(() => setLoading(false));
-    };
+    // Enviar como objeto con la propiedad loanId
+    devolutionService.create({ loanId: loanIdNum })
+        .then((response) => {
+            alert("Devolución registrada exitosamente");
+            navigate("/devolution/list");
+        })
+        .catch((error) => {
+            console.error("Error al crear devolución:", error);
+            const mensaje = error.response?.data?.message || error.message;
+            alert("Error: " + mensaje);
+        });
+};
 
     // Función para obtener el texto a mostrar en el Autocomplete
     const getLoanLabel = (loan) => {
